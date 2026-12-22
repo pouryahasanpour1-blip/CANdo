@@ -1,4 +1,4 @@
-const V='cando-v2.4.0',SHELL=['./','./index.html','./manifest.json','./sync.js','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png'];
+const V='cando-v2.5.0',SHELL=['./','./index.html','./manifest.json','./sync.js','./fonts/Vazirmatn.woff2','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 const put=(k,x)=>{if(x&&(x.ok||x.type==='opaque')){const c=x.clone();caches.open(V).then(h=>h.put(k,c))}return x};
